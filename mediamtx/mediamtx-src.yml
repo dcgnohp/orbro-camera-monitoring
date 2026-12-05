@@ -1,0 +1,41 @@
+# MediaMTX 1.22.1 — local camera simulator.
+# Host port 8654 maps to this RTSP listener. FFmpeg publishes sim-{n}/main here.
+# Any path is accepted so the simulator can start before cameras are registered.
+
+logLevel: info
+logDestinations: [stdout]
+readTimeout: 10s
+writeTimeout: 10s
+
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+      - action: api
+
+api: true
+apiAddress: :9997
+
+metrics: false
+pprof: false
+playback: false
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+
+pathDefaults:
+  source: publisher
+
+paths:
+  all_others:

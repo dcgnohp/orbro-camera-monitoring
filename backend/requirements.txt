@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+sqlalchemy[asyncio]>=2.0.36
+asyncpg>=0.30
+aiosqlite>=0.20
+alembic>=1.14
+pydantic-settings>=2.6
+httpx>=0.28
+redis>=5.2
+psutil>=6.1
+av>=14

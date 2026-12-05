@@ -1,0 +1,57 @@
+# MediaMTX 1.22.1 — system media server.
+# Paths are added at runtime by the backend Control API client.
+# API auth is open on purpose for this local assignment. Do not expose this port publicly.
+
+logLevel: info
+logDestinations: [stdout]
+readTimeout: 10s
+writeTimeout: 10s
+
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+      - action: api
+      - action: metrics
+
+api: true
+apiAddress: :9997
+
+metrics: false
+pprof: false
+playback: false
+rtmp: false
+srt: false
+moq: false
+
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+
+hls: true
+hlsAddress: :8888
+hlsAllowOrigins: ["*"]
+hlsVariant: lowLatency
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+
+webrtc: true
+webrtcAddress: :8889
+webrtcAllowOrigins: ["*"]
+webrtcLocalUDPAddress: :8189
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: ["127.0.0.1"]
+
+pathDefaults:
+  source: publisher
+  rtspTransport: tcp
+
+paths:
+  # Keeps the paths map non-null. Real cameras are cam-{id}-main / cam-{id}-sub.
+  _placeholder:
+    source: publisher

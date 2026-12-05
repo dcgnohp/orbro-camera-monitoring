@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: orbro
+      POSTGRES_PASSWORD: orbro
+      POSTGRES_DB: orbro
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orbro -d orbro"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mediamtx-src:
+    image: bluenviron/mediamtx:1.22.1
+    volumes:
+      - ./mediamtx/mediamtx-src.yml:/mediamtx.yml:ro
+    ports:
+      - "8654:8554"
+      - "9996:9997"
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.22.1
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+      - "8189:8189/udp"
+      - "9997:9997"
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://orbro:orbro@postgres:5432/orbro
+      REDIS_URL: redis://redis:6379/0
+      MEDIAMTX_API_URL: http://mediamtx:9997
+      MEDIAMTX_SYNC_ENABLED: "true"
+      RTSP_REWRITE_FROM: 127.0.0.1:8654
+      RTSP_REWRITE_TO: mediamtx-src:8554
+      PUBLIC_RTSP_BASE: rtsp://127.0.0.1:8554
+      PUBLIC_HLS_BASE: http://127.0.0.1:8888
+      PUBLIC_WEBRTC_BASE: http://127.0.0.1:8889
+      AUTO_CREATE_TABLES: "false"
+      STATUS_POLLER_ENABLED: "true"
+      TELEMETRY_ENABLED: "true"
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mediamtx:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

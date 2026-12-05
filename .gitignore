@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.db
+backend/test_orbro.db
+node_modules/
+dist/
+media/*.mp4
+*.log
+.DS_Store
