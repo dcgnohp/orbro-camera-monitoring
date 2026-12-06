@@ -1,18 +1,5 @@
-"""MediaMTX path names and source URL rewrite.
+"""Deprecated import location; helpers live in app.utils.stream."""
 
-Path names use `cam-{id}-main` instead of `cam-{id}/main`. MediaMTX allows a
-slash in an RTSP path, but the Control API takes the name as one URL segment.
-A leading `~` is reserved for regex paths, so it is not used as an escape.
-"""
+from app.utils.stream import rewrite_source_url, stream_path
 
-
-def stream_path(camera_id: int, kind: str) -> str:
-    if kind not in {"main", "sub"}:
-        raise ValueError(f"unsupported stream kind: {kind}")
-    return f"cam-{camera_id}-{kind}"
-
-
-def rewrite_source_url(url: str, rewrite_from: str, rewrite_to: str) -> str:
-    if rewrite_from and rewrite_to:
-        return url.replace(rewrite_from, rewrite_to, 1)
-    return url
+__all__ = ["rewrite_source_url", "stream_path"]

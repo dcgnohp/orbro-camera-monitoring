@@ -345,3 +345,78 @@ Trước khi chạy benchmark, giải nén `Video_BE.zip` và dùng `ffprobe` gh
 | **Day 5** | React Dashboard: Video Wall (`4×4` mặc định có phân trang + tùy chọn `6×6`, auto `sub` trong grid / `main` khi zoom), WebRTC WHEP (`whep.ts`), `<canvas>` per-tile FPS limiter, CRUD modal, Alert panel | Xem 4–32+ video mượt trên web, đổi FPS từng ô grid, sửa cấu hình ăn ngay |
 | **Day 6** | Viết `scripts/benchmark.py`, test mốc `4 - 8 - 16 - 32` kênh, test fault injection, quay video demo & chụp screenshot | Bảng số liệu đo thực tế + biểu đồ/log + video demo |
 | **Day 7** | Hoàn thiện `README.md` (kiểm tra người khác chạy lại được từ đầu), Báo cáo (body ≤ 2 trang A4 + tóm tắt Tiếng Anh nếu viết TV), Nhật ký AI (≥5 hội thoại), AI Retrospective (300–500 chữ), Trích dẫn nguồn | Gói nộp hoàn chỉnh (GitHub repo / zip + PDF report) |
+
+---
+
+## 10. Đối chiếu thiết kế với repository (cập nhật 2026-12-07)
+
+> **Cách đọc:** Các mục 1–9 ở trên giữ nguyên làm tài liệu yêu cầu và thiết kế đích. Bảng dưới đây là nguồn trạng thái triển khai hiện tại. Nội dung thiết kế ở các mục trước không đồng nghĩa chức năng đó đã được code hoặc kiểm chứng.
+
+| Hạng mục | Trạng thái trong repo | Nơi tham chiếu / cách kiểm tra |
+|---|---|---|
+| MediaMTX source/core trong Compose | Đã chạy và xác nhận trong Compose; đủ sáu service ở trạng thái running | `docker compose ps`, `docs/evidence/day1-day2-compose.log` |
+| Loop 4 video thành RTSP | Đã xác nhận đủ bốn publisher có frame; `sofa.mp4` lặp lại đúng frame sau 171 frame | `backend/tests/test_live_stack.py`, `docs/evidence/day1-day2-live-results.json` |
+| Camera CRUD | Đã kiểm tra live POST/GET/PATCH/DELETE qua PostgreSQL | `backend/tests/test_live_stack.py`, `docs/evidence/day1-day2-live-results.json` |
+| Camera schema và database model | Đã có | `backend/app/schemas/camera.py`, `backend/app/models/camera.py`, `backend/app/models/camera_event.py` |
+| PostgreSQL migration | Đã áp dụng thành công khi backend Compose khởi động; schema cũng được kiểm tra bằng SQLite test | `backend/alembic/versions/0001_camera_tables.py`, `docs/evidence/day1-day2-compose.log`, `backend/tests/test_migration.py` |
+| Đăng ký/xóa path MediaMTX | Đã xác nhận live: POST tạo path, PATCH đổi source RTSP, DELETE gỡ path | `backend/tests/test_live_stack.py`, `docs/evidence/day1-day2-live-results.json` |
+| Trạng thái kết nối, frame timeout, FPS và reconnect | Chưa triển khai worker; runtime API hiện mặc định `DISCONNECTED` | `backend/app/services/health_monitor.py` hiện chỉ có hàm kiểm tra thời gian từ timestamp được truyền vào; chưa có nguồn cập nhật timestamp |
+| Camera events API, telemetry/WebSocket, CPU/GPU/RAM collector | Chưa triển khai | Chưa có route/collector tương ứng trong `backend/app/api` hoặc `backend/app/services` |
+| Frontend/video grid, đổi FPS từng tile | Chưa triển khai | Chưa có thư mục frontend trong repo; URL playback hiện trả từ API để kiểm tra độc lập bằng VLC |
+| Benchmark 4/8/16/32, fault injection, demo evidence | Chưa chạy/chưa có số liệu | Ghi log và cấu hình máy theo mục 8 sau khi chạy được demo; không dùng số dự kiến như số đo |
+| README tái lập Day 1–2 | Đã cập nhật hướng dẫn Compose, API và host development; chưa được người khác chạy lại | `README.md` |
+
+### Quy ước tên path đang dùng
+
+Thiết kế ban đầu ở mục 2/6 dùng dạng `cam-{id}/main` và `cam-{id}/sub`. Implementation hiện dùng `cam-{id}-main` và `cam-{id}-sub` tại `backend/app/utils/stream.py`, để tên path MediaMTX được truyền như một segment trong Control API. Dùng dạng implementation này khi kiểm tra path; nếu đổi quy ước cần cập nhật đồng thời API, MediaMTX và tài liệu.
+
+### Day 1–2: checklist nghiệm thu có thể chạy
+
+**Tự động hóa:** các test offline dùng SQLite tạm và mock MediaMTX; test live cần stack Compose đang chạy. Từ thư mục gốc chạy:
+
+Các assertions nằm tại `backend/tests/test_simulator.py` (FFmpeg loop command/path), `backend/tests/test_camera_api.py` (CRUD, validation, rollback, MediaMTX path sync), `backend/tests/test_migration.py` (Alembic schema/foreign key), `backend/tests/test_helpers.py` (path, URL rewrite, retry backoff, no-frame timeout) và `backend/tests/test_live_stack.py` (4 publisher RTSP → API → playback RTSP). Test live tự xóa camera đăng ký sau khi chạy.
+
+**Kết quả nghiệm thu thực tế ngày 2026-12-07:** 10 test offline passed; 1 live integration test passed. Compose có đủ sáu service đang chạy. Live test đã xác nhận frame đầu tiên của `sofa.mp4` xuất hiện lại sau đúng 171 frame; đã xác nhận PATCH đổi nguồn MediaMTX thật và DELETE gỡ path. Bằng chứng được lưu tại `docs/evidence/day1-day2-live-results.json`, `docs/evidence/day1-day2-compose.log` và ảnh Swagger tại `docs/evidence/day1-day2-api-docs.png`.
+
+```powershell
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -m "not integration" -q
+```
+
+Để kiểm tra luồng simulator → đăng ký API → playback RTSP → cập nhật/xóa camera, chạy `docker compose up --build` ở terminal khác rồi:
+
+```powershell
+cd backend
+$env:RUN_LIVE_INTEGRATION = "1"
+python -m pytest -m integration -q
+```
+
+Test live bỏ qua mặc định. Test offline không xác nhận Docker, FFmpeg/MediaMTX đang chạy hay chất lượng playback thực tế; hãy chạy cả hai nhóm để nghiệm thu Day 1–2. Migration được áp dụng tự động khi backend khởi động trong Compose (`alembic upgrade head`).
+
+- [x] Chạy `docker compose up --build` từ thư mục gốc; xác nhận backend, hai MediaMTX, PostgreSQL, Redis và simulator đều ở trạng thái chạy.
+- [x] Xem log simulator; xác nhận bốn publisher phát `sim-1-main` tới `sim-4-main`.
+- [x] Xác nhận video có frame qua live test PyAV: `rtsp://127.0.0.1:8654/sim-1-main`; test cũng đọc cả bốn nguồn và xác minh `sofa.mp4` quay lại cùng frame sau một vòng. VLC chưa cài trên môi trường chạy test.
+- [x] Gọi `http://localhost:8000/healthz` và mở `http://localhost:8000/docs`.
+- [x] Gọi `POST /api/v1/cameras` với `rtsp://127.0.0.1:8654/sim-1-main`; xác nhận nhận được ID và các playback URL.
+- [x] Gọi `GET /api/v1/cameras` và `GET /api/v1/cameras/{id}`; xác nhận camera được lưu và đọc lại được.
+- [x] Gọi `PATCH /api/v1/cameras/{id}` đổi tên và RTSP URL; xác nhận nguồn path MediaMTX đổi từ `sim-1-main` sang `sim-2-main` và playback URL tiếp tục có frame.
+- [x] Gọi `DELETE /api/v1/cameras/{id}`; xác nhận API xóa thành công và MediaMTX trả 404 cho path đã gỡ.
+- [x] Lưu request/response, log và ảnh chụp làm bằng chứng tại `docs/evidence/`.
+
+### Công việc tiếp theo theo thứ tự ưu tiên
+
+1. [x] **Hoàn tất xác nhận Day 1–2:** chạy offline và live acceptance tests; lưu request/response, log và ảnh Swagger tại `docs/evidence/`.
+2. **Day 3 — stream manager và health monitor:** quản lý vòng đời từng camera; đọc trạng thái path; phát hiện disconnect/no-frame; backoff/reconnect; ghi event và kiểm tra phục hồi sau khi dừng/bật simulator.
+3. **Day 4 — đo lường và telemetry:** hiện thực CPU/RAM/GPU collector có fallback; xác định phép đo FPS/latency; cập nhật runtime store; WebSocket và API status/metrics/events.
+4. **Day 5 — giao diện:** tối thiểu 4 luồng đồng thời, grid, CRUD, trạng thái, per-tile FPS limiter và hiển thị metrics; ghi rõ giới hạn của limiter nếu browser vẫn nhận/decode stream ở tốc độ nguồn.
+5. **Day 6 — kiểm chứng:** chạy 4/8/16/32 kênh, fault injection và đo tài nguyên trên máy thật; ghi cấu hình phần cứng, phương pháp, thời lượng và số đo.
+6. **Day 7 — gói nộp:** hoàn thiện báo cáo, demo, README tái lập, nhật ký ít nhất 5 hội thoại AI, retrospective 300–500 chữ và nguồn trích dẫn kèm ngày truy cập.
+
+### Các điểm thiết kế cần xác minh trước khi ghi vào báo cáo
+
+- API đang lưu `target_fps`, `target_width`, `target_height`; các giá trị này chưa điều khiển transcoding hoặc FPS nguồn.
+- Chưa có worker nên `status`, `received_fps`, `latency_ms`, `uptime_seconds` chưa phải số đo của stream. Chỉ báo cáo số liệu sau khi có cách đo và chạy xác nhận.
+- PostgreSQL và MediaMTX không nằm trong cùng transaction. Nếu process dừng giữa lúc cập nhật hai hệ thống, cần có bước reconcile hoặc hướng dẫn khôi phục.
+- MediaMTX Control API hiện cấu hình cho môi trường local; không expose cổng API ra mạng không tin cậy.
+- Benchmark 80+ kênh là phân tích bottleneck theo mục 8, trừ khi có phép đo thực tế ở quy mô đó.

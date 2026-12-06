@@ -28,7 +28,7 @@ class MediaMTXClient:
         try:
             response = await self._request("POST", f"/v3/config/paths/add/{name}", payload)
         except MediaMTXError as exc:
-            if exc.status_code == 400 and "exist" in str(exc).lower():
+            if exc.status_code == 400:
                 await self._request("PATCH", f"/v3/config/paths/patch/{name}", payload)
                 return
             raise
@@ -39,7 +39,7 @@ class MediaMTXClient:
         try:
             await self._request("DELETE", f"/v3/config/paths/delete/{name}", None)
         except MediaMTXError as exc:
-            if exc.status_code == 404:
+            if exc.status_code == 404 or "not found" in str(exc).lower():
                 return
             raise
 

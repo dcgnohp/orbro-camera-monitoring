@@ -32,6 +32,18 @@ services:
     ports:
       - "8654:8554"
       - "9996:9997"
+    restart: unless-stopped
+
+  simulator:
+    build: ./simulator
+    environment:
+      SIMULATOR_RTSP_BASE: rtsp://mediamtx-src:8554
+      SIMULATOR_VIDEOS: sofa.mp4,slip.mp4,office.mp4,lpr.mp4
+    volumes:
+      - ./Video_BE/b1_streaming:/videos:ro
+    depends_on:
+      - mediamtx-src
+    restart: unless-stopped
 
   mediamtx:
     image: bluenviron/mediamtx:1.22.1
@@ -69,15 +81,8 @@ services:
         condition: service_healthy
       mediamtx:
         condition: service_started
-
-  frontend:
-    build: ./frontend
-    environment:
-      VITE_PROXY_TARGET: http://backend:8000
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
+      mediamtx-src:
+        condition: service_started
 
 volumes:
   pgdata:
