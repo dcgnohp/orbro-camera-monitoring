@@ -162,6 +162,6 @@ async def test_compose_simulator_to_api_and_playback():
     from datetime import datetime
 
     evidence["captured_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
-    evidence_path = repo_root / "docs" / "evidence" / "day1-day2-live-results.json"
+    evidence_path = repo_root / "backend" / "tests" / "logs" / "camera-api-playback-results.json"
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

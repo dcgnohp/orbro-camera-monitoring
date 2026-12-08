@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     reset_db_on_startup: bool = False
 
     mediamtx_api_url: str = "http://127.0.0.1:9997"
+    mediamtx_rtsp_base: str = "rtsp://127.0.0.1:8554"
     mediamtx_sync_enabled: bool = True
     mediamtx_api_timeout_sec: float = 5.0
     rtsp_rewrite_from: str = ""

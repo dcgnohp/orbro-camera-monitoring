@@ -3,10 +3,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.infrastructure.mediamtx_client import mtx
+from app.infrastructure.mediamtx_paths import sync_camera_paths
 from app.infrastructure.redis_store import store
 from app.models.camera import Camera
 from app.schemas.camera import CameraCreate, CameraOut, CameraRuntime, CameraUpdate
-from app.utils.stream import playback_urls, rewrite_source_url, stream_path
+from app.utils.stream import playback_urls, stream_path
 
 
 class CameraNotFound(Exception):
@@ -37,6 +38,9 @@ class CameraService:
             await self.session.rollback()
             raise
         await self.session.refresh(camera)
+        from app.services.stream_manager import stream_manager
+
+        await stream_manager.upsert(camera)
         return await self._to_output(camera)
 
     async def update(self, camera_id: int, payload: CameraUpdate) -> CameraOut:
@@ -55,6 +59,9 @@ class CameraService:
             await self.session.rollback()
             raise
         await self.session.refresh(camera)
+        from app.services.stream_manager import stream_manager
+
+        await stream_manager.upsert(camera)
         return await self._to_output(camera)
 
     async def delete(self, camera_id: int) -> None:
@@ -65,7 +72,9 @@ class CameraService:
                 await mtx.delete_path(stream_path(camera.id, "sub"))
         await self.session.delete(camera)
         await self.session.commit()
-        await store.delete_runtime(camera_id)
+        from app.services.stream_manager import stream_manager
+
+        await stream_manager.remove(camera_id)
 
     async def _get_model(self, camera_id: int) -> Camera:
         camera = await self.session.get(Camera, camera_id)
@@ -74,28 +83,15 @@ class CameraService:
         return camera
 
     async def _sync_camera(self, camera: Camera, remove_sub: bool = False) -> None:
-        if not self.settings.mediamtx_sync_enabled:
-            return
+        await sync_camera_paths(camera, self.settings, remove_sub)
+
+    async def reconnect(self, camera_id: int) -> bool:
+        camera = await self._get_model(camera_id)
         if not camera.enabled:
-            await mtx.delete_path(stream_path(camera.id))
-            if camera.sub_rtsp_url or remove_sub:
-                await mtx.delete_path(stream_path(camera.id, "sub"))
-            return
-        main_url = rewrite_source_url(
-            camera.rtsp_url,
-            self.settings.rtsp_rewrite_from,
-            self.settings.rtsp_rewrite_to,
-        )
-        await mtx.add_path(stream_path(camera.id), main_url)
-        if camera.sub_rtsp_url:
-            sub_url = rewrite_source_url(
-                camera.sub_rtsp_url,
-                self.settings.rtsp_rewrite_from,
-                self.settings.rtsp_rewrite_to,
-            )
-            await mtx.add_path(stream_path(camera.id, "sub"), sub_url)
-        elif remove_sub:
-            await mtx.delete_path(stream_path(camera.id, "sub"))
+            return False
+        from app.services.stream_manager import stream_manager
+
+        return await stream_manager.reconnect(camera)
 
     async def _to_output(self, camera: Camera) -> CameraOut:
         runtime_data = await store.get_runtime(camera.id) or {
@@ -104,6 +100,15 @@ class CameraService:
         }
         main_path = stream_path(camera.id)
         sub_path = stream_path(camera.id, "sub")
+        frame_age_ms = None
+        if runtime_data.get("last_frame_at"):
+            from datetime import datetime, timezone
+
+            last_frame = runtime_data["last_frame_at"]
+            if isinstance(last_frame, str):
+                last_frame = datetime.fromisoformat(last_frame.replace("Z", "+00:00"))
+            frame_age_ms = max(0.0, (datetime.now(timezone.utc) - last_frame).total_seconds() * 1000)
+        runtime_data = {**runtime_data, "frame_age_ms": frame_age_ms}
         return CameraOut(
             id=camera.id,
             name=camera.name,

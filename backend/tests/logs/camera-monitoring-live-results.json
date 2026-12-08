@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-08T08:25:26+00:00",
+  "compose_running_services": [
+    "backend",
+    "mediamtx",
+    "mediamtx-src",
+    "postgres",
+    "redis",
+    "simulator"
+  ],
+  "integration_test": "passed",
+  "camera_id": 26,
+  "camera_status": {
+    "initial": "CONNECTED",
+    "after_simulator_stop": "RECONNECTING",
+    "after_simulator_start": "CONNECTED",
+    "received_fps_after_recovery": 1.0,
+    "frame_age_ms": 15.162,
+    "latency_ms": null,
+    "reconnect_count": 4,
+    "consecutive_retries": 0,
+    "active_patch_source": "rtsp://mediamtx-src:8554/sim-4-main",
+    "startup_recovery_after_backend_restart": "CONNECTED",
+    "disabled_camera_after_restart": "DISCONNECTED",
+    "reconnect_fd_count_before": 20,
+    "reconnect_fd_count_after": 20
+  },
+  "event_api": {
+    "total_for_camera": 9,
+    "reconnecting_events": 0,
+    "no_frame_timeout_events": 2,
+    "event_types": [
+      "NO_FRAME_TIMEOUT",
+      "CONNECTED",
+      "CONNECTED",
+      "CONNECTED",
+      "CONNECTED",
+      "CONNECTED",
+      "CONNECTED",
+      "NO_FRAME_TIMEOUT",
+      "CONNECTED"
+    ]
+  },
+  "websocket": {
+    "initial_message": "telemetry_snapshot",
+    "camera_alert": {
+      "type": "camera_alert",
+      "id": 90,
+      "camera_id": 26,
+      "event_type": "NO_FRAME_TIMEOUT",
+      "severity": "critical",
+      "message": "No video packet received before timeout",
+      "retry_attempt": 1,
+      "created_at": "2026-12-08T08:25:08.501557Z",
+      "camera_name": "simulator-recovery-camera"
+    }
+  },
+  "system_metrics": {
+    "timestamp": "2026-12-08T08:25:19.200237Z",
+    "cpu_percent": 20.0,
+    "cpu_count": 4,
+    "memory_percent": 25.9,
+    "memory_used_mb": 1008.33203125,
+    "memory_total_mb": 3886.5546875,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce GTX 1650",
+        "utilization_percent": 1.0,
+        "memory_used_mb": 565.0,
+        "memory_total_mb": 4096.0
+      }
+    ]
+  },
+  "nvidia_gpu_expected": true,
+  "shutdown_log_confirmed": true
+}

@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from datetime import datetime
+
+from pydantic import BaseModel, Field
 
 
 class GpuMetrics(BaseModel):
@@ -9,10 +11,11 @@ class GpuMetrics(BaseModel):
 
 
 class SystemMetrics(BaseModel):
+    timestamp: datetime
     cpu_percent: float
-    cpu_count: int | None
+    cpu_count: int
     memory_percent: float
     memory_used_mb: float
     memory_total_mb: float
     platform: str
-    gpus: list[GpuMetrics]
+    gpus: list[GpuMetrics] = Field(default_factory=list)

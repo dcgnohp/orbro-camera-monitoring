@@ -87,6 +87,7 @@ class CameraRuntime(BaseModel):
     last_error: str | None = None
     mediamtx_ready: bool | None = None
     bytes_received: int | None = None
+    frame_age_ms: float | None = None
 
 
 class CameraOut(BaseModel):

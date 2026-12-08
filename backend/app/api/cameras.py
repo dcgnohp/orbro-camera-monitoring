@@ -1,12 +1,14 @@
 from typing import Annotated
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.infrastructure.database import get_session
 from app.infrastructure.mediamtx_client import MediaMTXError
-from app.schemas.camera import CameraCreate, CameraOut, CameraUpdate
+from app.schemas.camera import CameraCreate, CameraOut, CameraRuntime, CameraUpdate
 from app.services.camera_service import CameraNotFound, CameraService
+from app.infrastructure.redis_store import store
 
 router = APIRouter(prefix="/api/v1/cameras", tags=["cameras"])
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
@@ -56,3 +58,30 @@ async def delete_camera(camera_id: int, session: SessionDep) -> Response:
     except MediaMTXError as exc:
         raise _service_error(exc) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/{camera_id}/status", response_model=CameraRuntime)
+async def camera_status(camera_id: int, session: SessionDep) -> CameraRuntime:
+    try:
+        await CameraService(session).get(camera_id)
+    except CameraNotFound as exc:
+        raise HTTPException(status_code=404, detail="Camera not found") from exc
+    runtime = await store.get_runtime(camera_id) or {"camera_id": camera_id, "status": "DISCONNECTED"}
+    frame_at = runtime.get("last_frame_at")
+    frame_age_ms = None
+    if frame_at:
+        if isinstance(frame_at, str):
+            frame_at = datetime.fromisoformat(frame_at.replace("Z", "+00:00"))
+        frame_age_ms = max(0.0, (datetime.now(timezone.utc) - frame_at).total_seconds() * 1000)
+    return CameraRuntime.model_validate({**runtime, "frame_age_ms": frame_age_ms})
+
+
+@router.post("/{camera_id}/reconnect", status_code=status.HTTP_202_ACCEPTED)
+async def reconnect_camera(camera_id: int, session: SessionDep) -> dict[str, str]:
+    try:
+        started = await CameraService(session).reconnect(camera_id)
+    except CameraNotFound as exc:
+        raise HTTPException(status_code=404, detail="Camera not found") from exc
+    if not started:
+        raise HTTPException(status_code=409, detail="Camera is disabled or stream manager is stopped")
+    return {"status": "reconnecting"}
