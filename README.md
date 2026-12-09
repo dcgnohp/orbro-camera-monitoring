@@ -14,6 +14,22 @@ Multi-camera RTSP management, live video streaming, and real-time health monitor
 
 ---
 
+## Dashboard Preview
+
+### Live Video Wall (`2×2`–`6×6` Grid, Per-Tile FPS Limiter, WebRTC + LL-HLS, Live CPU/RAM/GPU)
+
+![Live Video Wall](docs/images/live-wall.png)
+
+### Camera Registry & Dynamic Configuration (CRUD + Hot-Reload + Real-Time Alerts)
+
+![Camera Registry](docs/images/camera-registry.png)
+
+### Incident & Event Log (State Transitions, Retry Tracking & Real-Time Toast Alerts)
+
+![Events Log](docs/images/events-log.png)
+
+---
+
 ## Requirements & Verified Environment
 
 - **Docker Desktop** with Docker Compose v2
@@ -71,6 +87,7 @@ orbro-camera-monitoring/
 ├── scripts/                   Functional verification, seeding, substream prep, benchmark, and fault injection scripts
 ├── Video_BE/b1_streaming/     Supplied MP4 inputs (pre-encoded substreams stored in Video_BE/b1_substreams/)
 ├── docs/                      TECHNICAL_REPORT.md, BENCHMARK_AND_OPTIMIZATION.md, system_design_plan.md, REFERENCES.md
+│   ├── images/                Dashboard preview screenshots (live-wall.png, camera-registry.png, events-log.png)
 │   └── logs/                  AI_USAGE_LOG.md, AI_RETROSPECTIVE.md
 ├── tests/logs/                BENCHMARK_REPORT.md and functional JSON evidence logs
 ├── docker-compose.yml         Base 7-service stack

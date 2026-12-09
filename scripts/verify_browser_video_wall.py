@@ -307,7 +307,7 @@ async def verify(out_path: Path, screenshot_path: Path, browser_path: Path) -> d
             )
             report["checks"]["event_ui_fault"] = event_seen
             events_shot = await page.command("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True})
-            events_screenshot_path = screenshot_path.with_name("day5-events-browser.png")
+            events_screenshot_path = screenshot_path.with_name("events-log.png")
             events_screenshot_path.write_bytes(base64.b64decode(events_shot["data"]))
             report["checks"]["events_screenshot"] = str(events_screenshot_path)
 
@@ -327,7 +327,7 @@ async def verify(out_path: Path, screenshot_path: Path, browser_path: Path) -> d
             report["checks"]["camera_ui_cleanup"] = "passed"
 
             camera_shot = await page.command("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True})
-            camera_screenshot_path = screenshot_path.with_name("day5-camera-registry-browser.png")
+            camera_screenshot_path = screenshot_path.with_name("camera-registry.png")
             camera_screenshot_path.write_bytes(base64.b64decode(camera_shot["data"]))
             report["checks"]["camera_screenshot"] = str(camera_screenshot_path)
 
@@ -369,8 +369,8 @@ async def verify(out_path: Path, screenshot_path: Path, browser_path: Path) -> d
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="tests/logs/day5-browser-video-wall-results.json")
-    parser.add_argument("--screenshot", default="tests/logs/day5-live-wall-browser.png")
+    parser.add_argument("--out", default="tests/logs/e2e-browser-video-wall.json")
+    parser.add_argument("--screenshot", default="docs/images/live-wall.png")
     parser.add_argument(
         "--browser",
         default=os.getenv("CHROME_PATH") or shutil.which("chrome.exe") or shutil.which("msedge.exe")
