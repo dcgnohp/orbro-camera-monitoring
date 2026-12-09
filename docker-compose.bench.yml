@@ -1,0 +1,10 @@
+services:
+  simulator:
+    environment:
+      SIMULATOR_VIDEOS: ""
+      SIMULATOR_COUNT: "${SIMULATOR_COUNT:-4}"
+      SIMULATOR_ENABLE_SUB: "${SIMULATOR_ENABLE_SUB:-true}"
+      SUB_VIDEO_DIR: /videos_sub
+    volumes:
+      - ./Video_BE/b1_streaming:/videos:ro
+      - ./Video_BE/b1_substreams:/videos_sub:ro

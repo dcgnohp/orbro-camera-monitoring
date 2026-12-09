@@ -55,6 +55,7 @@ services:
       - "8889:8889"
       - "8189:8189/udp"
       - "9997:9997"
+    restart: unless-stopped
 
   backend:
     build: ./backend
@@ -72,9 +73,11 @@ services:
       AUTO_CREATE_TABLES: "false"
       STATUS_POLLER_ENABLED: "true"
       TELEMETRY_ENABLED: "true"
+      HEALTH_MONITOR_PREFER_SUB: "${HEALTH_MONITOR_PREFER_SUB:-false}"
       CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
     ports:
       - "8000:8000"
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
@@ -84,6 +87,16 @@ services:
         condition: service_started
       mediamtx-src:
         condition: service_started
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+    depends_on:
+      - backend
 
 volumes:
   pgdata:
