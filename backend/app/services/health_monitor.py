@@ -247,8 +247,19 @@ class HealthMonitor:
         stream_kind = self._target_stream_kind()
         path_name = stream_path(self.camera.camera_id, stream_kind)
         if self.settings.mediamtx_sync_enabled and self.settings.status_poller_enabled:
+            # Allow a brief startup grace period on initial CONNECTING so valid RTSP handshakes
+            # do not emit a false-positive RECONNECTING warning during the first ~2 seconds.
+            grace_deadline = (
+                time.monotonic() + 2.5
+                if self._runtime["status"] == CameraStatus.CONNECTING.value
+                else time.monotonic()
+            )
             path = await self.media_client.get_path(path_name)
             ready = bool(path and path.get("ready"))
+            while not ready and not self._stop_event.is_set() and time.monotonic() < grace_deadline:
+                await asyncio.sleep(0.5)
+                path = await self.media_client.get_path(path_name)
+                ready = bool(path and path.get("ready"))
             self._runtime["mediamtx_ready"] = ready
             self._runtime["bytes_received"] = path.get("bytesReceived") if path else None
             await self._publish(event_type=None, message=None)
