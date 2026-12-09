@@ -4,12 +4,11 @@ Multi-camera RTSP management, live video streaming, and real-time health monitor
 
 ## Submission Documents
 
-- **Technical Report (≤ 2 A4 pages):** [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
+- **Technical Report:** [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
 - **Benchmark & Before-vs-After Optimization Report:** [`docs/BENCHMARK_AND_OPTIMIZATION.md`](docs/BENCHMARK_AND_OPTIMIZATION.md) (raw evidence in `tests/logs/`)
 - **System Design & Architecture Specification:** [`docs/system_design_plan.md`](docs/system_design_plan.md)
-- **Code Review & Optimization Checklist:** [`docs/CODE_REVIEW_CHECKLIST.md`](docs/CODE_REVIEW_CHECKLIST.md)
-- **AI Usage Log (6 conversations):** [`docs/logs/AI_USAGE_LOG.md`](docs/logs/AI_USAGE_LOG.md)
-- **AI Retrospective (300–500 words):** [`docs/logs/AI_RETROSPECTIVE.md`](docs/logs/AI_RETROSPECTIVE.md)
+- **AI Usage Log:** [`docs/logs/AI_USAGE_LOG.md`](docs/logs/AI_USAGE_LOG.md)
+- **AI Retrospective:** [`docs/logs/AI_RETROSPECTIVE.md`](docs/logs/AI_RETROSPECTIVE.md)
 - **References:** [`docs/REFERENCES.md`](docs/REFERENCES.md)
 
 ---
