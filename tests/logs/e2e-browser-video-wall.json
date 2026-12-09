@@ -1,0 +1,249 @@
+{
+  "captured_at": "2026-12-08T11:22:27.917680+00:00",
+  "scenario": "browser-video-wall",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "checks": {
+    "temporary_cameras_registered_disabled": 5,
+    "webrtc_tiles": [
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "decoded_video_tiles": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "currentTime": 12.540859
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "currentTime": 11.973886
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "readyState": 4,
+        "currentTime": 12.145997
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "currentTime": 25.193
+      }
+    ],
+    "playback_modes": [
+      "WebRTC",
+      "WebRTC",
+      "WebRTC",
+      "HLS"
+    ],
+    "screenshot": "tests\\logs\\day5-live-wall-browser.png",
+    "per_tile_fps_control": true,
+    "fps_render_observation": "Day5 Demo 01\nMAIN\nConnected\nGrid FPS\nAuto FPS\n30 FPS\n25 FPS\n15 FPS\n10 FPS\n5 FPS\n1 FPS\nPause (0)\n1920x1080 \u00b7 WebRTC\nFPS: 1.0 / 30.3 fps\nDelay: buf 111 ms\nUp: 00:38:41\nRetry: 0",
+    "grid_layouts": {
+      "1x1": 1,
+      "3x3": 9,
+      "4x4": 9,
+      "6x6": 9,
+      "2x2": 4
+    },
+    "pagination": {
+      "page": 2,
+      "tiles": 4
+    },
+    "camera_ui_create": {
+      "camera_id": 139,
+      "enabled": false
+    },
+    "camera_ui_update_delete": "passed",
+    "event_ui_fault": true,
+    "events_screenshot": "tests\\logs\\day5-events-browser.png",
+    "camera_ui_cleanup": "passed",
+    "camera_screenshot": "tests\\logs\\day5-camera-registry-browser.png",
+    "uncaught_browser_errors": [],
+    "browser_warnings": [
+      {
+        "level": "warning",
+        "text": "WebSocket connection to 'ws://127.0.0.1:5173/ws/telemetry' failed: WebSocket is closed before the connection is established."
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "http_errors": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-27-main/whep/b1806e2a-460f-4cd4-b622-66c7d07eda99"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-29-main/whep/b9673967-bb94-4b11-8314-cd4bf94901bd"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-28-main/whep/37feb59c-ac5c-46f8-a17e-440a059e455e"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-28-main/whep/8cba3d17-fef6-42bc-9a5b-c42ff501f9ed"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-27-main/whep/83e3111b-85d4-41a5-b336-accd482f5a32"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-30-main/whep/a8d19923-5dfc-47a4-b6a7-ee67597848bc"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-30-main/whep/6281980d-df0a-4710-af7b-6f0b21c41fcd"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-27-main/whep/e4d91b39-d8cd-4beb-8de6-bc3a324984ea"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-29-main/whep/53ca4eee-79da-4170-9534-7ab1e70c0cdd"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-30-main/whep/cc6dd2e8-da5d-4c48-9891-4e5455158c89"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-30-main/whep/d7934759-aeef-412b-ad0e-f6faadd6bfd8"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-28-main/whep/bc14f6e8-9375-4757-93e5-892a633ab5c9"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-29-main/whep/a589aa47-133d-43f5-ac75-80378312ae00"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-27-main/whep/20c5730e-4448-48d2-b476-311dfeb9e7a9"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-29-main/whep/d9d623b0-6e12-4863-8b06-c7e0a7123c9e"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-28-main/whep/58db880e-51f9-4d09-be70-cb7960cade08"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-30-main/whep/fde58712-7d6d-4c21-b25f-2fd9a7c73430"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8889/cam-28-main/whep/15e1fcd0-5aa3-4887-a5ac-86f459684847"
+      }
+    ],
+    "cleanup": [
+      {
+        "camera_id": 135,
+        "status": 204
+      },
+      {
+        "camera_id": 136,
+        "status": 204
+      },
+      {
+        "camera_id": 137,
+        "status": 204
+      },
+      {
+        "camera_id": 138,
+        "status": 204
+      }
+    ]
+  },
+  "status": "passed"
+}

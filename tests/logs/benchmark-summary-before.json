@@ -1,0 +1,286 @@
+{
+  "captured_at": "2026-12-09T07:27:43.234281+00:00",
+  "duration_per_tier_sec": 45,
+  "tiers": [
+    {
+      "label": "4ch",
+      "target_channels": 4,
+      "with_substream": true,
+      "duration_sec": 45,
+      "output_file": "C:\\Users\\ducph\\OneDrive\\M\u00e1y t\u00ednh\\orbro-camera-monitoring\\tests\\logs\\benchmark-4ch.json",
+      "summary": {
+        "cpu_percent": {
+          "min": 25.1,
+          "avg": 27.4,
+          "max": 29.3,
+          "p95": 28.3
+        },
+        "memory_used_mb": {
+          "min": 1238.46,
+          "avg": 1284.9,
+          "max": 1333.9,
+          "p95": 1330.58
+        },
+        "gpu_percent": {
+          "min": 0.0,
+          "avg": 0.0,
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "gpu_vram_used_mb": {
+          "min": 578.0,
+          "avg": 578.0,
+          "max": 578.0,
+          "p95": 578.0
+        },
+        "received_fps": {
+          "min": 24.18,
+          "avg": 28.68,
+          "max": 30.24,
+          "p95": 30.21
+        },
+        "frame_age_ms": {
+          "min": 2.93,
+          "avg": 595.32,
+          "max": 1039.17,
+          "p95": 995.62
+        },
+        "connected_cameras_min": 8,
+        "connected_cameras_max": 8,
+        "container_cpu_avg": {
+          "orbro-camera-monitoring-backend-1": 33.77,
+          "orbro-camera-monitoring-frontend-1": 0.14,
+          "orbro-camera-monitoring-mediamtx-1": 24.18,
+          "orbro-camera-monitoring-mediamtx-src-1": 22.73,
+          "orbro-camera-monitoring-postgres-1": 1.24,
+          "orbro-camera-monitoring-redis-1": 1.72,
+          "orbro-camera-monitoring-simulator-1": 10.79
+        }
+      }
+    },
+    {
+      "label": "8ch",
+      "target_channels": 8,
+      "with_substream": true,
+      "duration_sec": 45,
+      "output_file": "C:\\Users\\ducph\\OneDrive\\M\u00e1y t\u00ednh\\orbro-camera-monitoring\\tests\\logs\\benchmark-8ch.json",
+      "summary": {
+        "cpu_percent": {
+          "min": 40.2,
+          "avg": 43.75,
+          "max": 49.0,
+          "p95": 46.4
+        },
+        "memory_used_mb": {
+          "min": 1328.93,
+          "avg": 1387.69,
+          "max": 1447.39,
+          "p95": 1436.39
+        },
+        "gpu_percent": {
+          "min": 0.0,
+          "avg": 5.68,
+          "max": 19.0,
+          "p95": 16.0
+        },
+        "gpu_vram_used_mb": {
+          "min": 514.0,
+          "avg": 574.64,
+          "max": 665.0,
+          "p95": 644.0
+        },
+        "received_fps": {
+          "min": 23.42,
+          "avg": 31.96,
+          "max": 83.31,
+          "p95": 60.14
+        },
+        "frame_age_ms": {
+          "min": 10.39,
+          "avg": 597.18,
+          "max": 23771.1,
+          "p95": 948.25
+        },
+        "connected_cameras_min": 11,
+        "connected_cameras_max": 12,
+        "container_cpu_avg": {
+          "orbro-camera-monitoring-backend-1": 49.2,
+          "orbro-camera-monitoring-frontend-1": 0.14,
+          "orbro-camera-monitoring-mediamtx-1": 40.85,
+          "orbro-camera-monitoring-mediamtx-src-1": 41.28,
+          "orbro-camera-monitoring-postgres-1": 1.75,
+          "orbro-camera-monitoring-redis-1": 1.82,
+          "orbro-camera-monitoring-simulator-1": 22.44
+        }
+      }
+    },
+    {
+      "label": "16ch-main",
+      "target_channels": 16,
+      "with_substream": false,
+      "duration_sec": 45,
+      "output_file": "C:\\Users\\ducph\\OneDrive\\M\u00e1y t\u00ednh\\orbro-camera-monitoring\\tests\\logs\\benchmark-16ch-main.json",
+      "summary": {
+        "cpu_percent": {
+          "min": 61.7,
+          "avg": 69.84,
+          "max": 79.8,
+          "p95": 77.2
+        },
+        "memory_used_mb": {
+          "min": 1490.69,
+          "avg": 1543.45,
+          "max": 1602.65,
+          "p95": 1582.28
+        },
+        "gpu_percent": {
+          "min": 0.0,
+          "avg": 2.6,
+          "max": 8.0,
+          "p95": 7.0
+        },
+        "gpu_vram_used_mb": {
+          "min": 529.0,
+          "avg": 582.5,
+          "max": 639.0,
+          "p95": 636.0
+        },
+        "received_fps": {
+          "min": 20.96,
+          "avg": 32.46,
+          "max": 71.2,
+          "p95": 60.17
+        },
+        "frame_age_ms": {
+          "min": 2.1,
+          "avg": 1135.73,
+          "max": 38624.4,
+          "p95": 1000.06
+        },
+        "connected_cameras_min": 18,
+        "connected_cameras_max": 20,
+        "container_cpu_avg": {
+          "orbro-camera-monitoring-backend-1": 78.34,
+          "orbro-camera-monitoring-frontend-1": 0.12,
+          "orbro-camera-monitoring-mediamtx-1": 68.26,
+          "orbro-camera-monitoring-mediamtx-src-1": 69.69,
+          "orbro-camera-monitoring-postgres-1": 1.41,
+          "orbro-camera-monitoring-redis-1": 2.11,
+          "orbro-camera-monitoring-simulator-1": 42.41
+        }
+      }
+    },
+    {
+      "label": "16ch-sub",
+      "target_channels": 16,
+      "with_substream": true,
+      "duration_sec": 45,
+      "output_file": "C:\\Users\\ducph\\OneDrive\\M\u00e1y t\u00ednh\\orbro-camera-monitoring\\tests\\logs\\benchmark-16ch-sub.json",
+      "summary": {
+        "cpu_percent": {
+          "min": 64.7,
+          "avg": 69.33,
+          "max": 74.6,
+          "p95": 73.0
+        },
+        "memory_used_mb": {
+          "min": 1676.11,
+          "avg": 1722.9,
+          "max": 1755.53,
+          "p95": 1751.73
+        },
+        "gpu_percent": {
+          "min": 0.0,
+          "avg": 3.14,
+          "max": 15.0,
+          "p95": 9.0
+        },
+        "gpu_vram_used_mb": {
+          "min": 517.0,
+          "avg": 573.64,
+          "max": 627.0,
+          "p95": 598.0
+        },
+        "received_fps": {
+          "min": 1.0,
+          "avg": 32.47,
+          "max": 63.63,
+          "p95": 60.16
+        },
+        "frame_age_ms": {
+          "min": 1.14,
+          "avg": 949.05,
+          "max": 27563.48,
+          "p95": 979.06
+        },
+        "connected_cameras_min": 16,
+        "connected_cameras_max": 20,
+        "container_cpu_avg": {
+          "orbro-camera-monitoring-backend-1": 73.95,
+          "orbro-camera-monitoring-frontend-1": 0.26,
+          "orbro-camera-monitoring-mediamtx-1": 67.06,
+          "orbro-camera-monitoring-mediamtx-src-1": 70.76,
+          "orbro-camera-monitoring-postgres-1": 1.56,
+          "orbro-camera-monitoring-redis-1": 1.98,
+          "orbro-camera-monitoring-simulator-1": 44.51
+        }
+      }
+    },
+    {
+      "label": "32ch",
+      "target_channels": 32,
+      "with_substream": true,
+      "duration_sec": 45,
+      "output_file": "C:\\Users\\ducph\\OneDrive\\M\u00e1y t\u00ednh\\orbro-camera-monitoring\\tests\\logs\\benchmark-32ch.json",
+      "summary": {
+        "cpu_percent": {
+          "min": 91.3,
+          "avg": 94.87,
+          "max": 96.5,
+          "p95": 96.2
+        },
+        "memory_used_mb": {
+          "min": 2456.27,
+          "avg": 2561.76,
+          "max": 2610.73,
+          "p95": 2605.56
+        },
+        "gpu_percent": {
+          "min": 0.0,
+          "avg": 1.54,
+          "max": 5.0,
+          "p95": 4.0
+        },
+        "gpu_vram_used_mb": {
+          "min": 520.0,
+          "avg": 549.31,
+          "max": 639.0,
+          "p95": 579.0
+        },
+        "received_fps": {
+          "min": 1.0,
+          "avg": 29.58,
+          "max": 80.92,
+          "p95": 60.06
+        },
+        "frame_age_ms": {
+          "min": 1.1,
+          "avg": 1022.71,
+          "max": 31659.89,
+          "p95": 3994.82
+        },
+        "connected_cameras_min": 28,
+        "connected_cameras_max": 35,
+        "container_cpu_avg": {
+          "orbro-camera-monitoring-backend-1": 92.89,
+          "orbro-camera-monitoring-frontend-1": 0.55,
+          "orbro-camera-monitoring-mediamtx-1": 82.54,
+          "orbro-camera-monitoring-mediamtx-src-1": 106.31,
+          "orbro-camera-monitoring-postgres-1": 1.19,
+          "orbro-camera-monitoring-redis-1": 1.81,
+          "orbro-camera-monitoring-simulator-1": 86.69
+        }
+      }
+    }
+  ]
+}

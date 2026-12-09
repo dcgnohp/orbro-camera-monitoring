@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import io
 import logging
 import platform
+import time
 
 import psutil
 
@@ -13,9 +14,13 @@ logger = logging.getLogger(__name__)
 
 
 class MetricsCollector:
-    def __init__(self) -> None:
+    def __init__(self, gpu_poll_interval_sec: float = 3.0) -> None:
         psutil.cpu_percent(interval=None)
         self._gpu_unavailable_logged = False
+        self._gpu_binary_missing = False
+        self._gpu_poll_interval_sec = max(0.0, gpu_poll_interval_sec)
+        self._last_gpu_poll: float | None = None
+        self._cached_gpus: list[dict] = []
 
     async def collect(self) -> SystemMetrics:
         cpu, memory, gpus = await asyncio.gather(
@@ -35,6 +40,14 @@ class MetricsCollector:
         )
 
     async def _gpu_metrics(self) -> list[dict]:
+        if self._gpu_binary_missing:
+            return []
+        now = time.monotonic()
+        if (
+            self._last_gpu_poll is not None
+            and (now - self._last_gpu_poll) < self._gpu_poll_interval_sec
+        ):
+            return list(self._cached_gpus)
         try:
             process = await asyncio.create_subprocess_exec(
                 "nvidia-smi",
@@ -44,6 +57,7 @@ class MetricsCollector:
                 stderr=asyncio.subprocess.DEVNULL,
             )
         except (FileNotFoundError, OSError):
+            self._gpu_binary_missing = True
             if not self._gpu_unavailable_logged:
                 logger.info("GPU metrics unavailable: nvidia-smi was not found")
                 self._gpu_unavailable_logged = True
@@ -54,6 +68,8 @@ class MetricsCollector:
                 if not self._gpu_unavailable_logged:
                     logger.warning("GPU metrics unavailable: nvidia-smi exited with %s", process.returncode)
                     self._gpu_unavailable_logged = True
+                self._last_gpu_poll = now
+                self._cached_gpus = []
                 return []
             result = []
             for row in csv.reader(io.StringIO(output.decode(errors="replace"))):
@@ -66,6 +82,8 @@ class MetricsCollector:
                     "memory_used_mb": float(used),
                     "memory_total_mb": float(total),
                 })
+            self._last_gpu_poll = now
+            self._cached_gpus = result
             return result
         except (TimeoutError, ValueError):
             if not self._gpu_unavailable_logged:
@@ -77,4 +95,3 @@ class MetricsCollector:
             except ProcessLookupError:
                 pass
             return []
-

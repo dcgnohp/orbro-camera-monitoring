@@ -1,0 +1,15 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python_host": "3.14.10",
+  "docker": "Docker version 29.10.1, build c48360f",
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i3-9100F CPU @ 3.60GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 4
+  },
+  "total_ram_gb": 7.94,
+  "gpu_controllers": {
+    "Name": "NVIDIA GeForce GTX 1650",
+    "AdapterRAM": 4293918720
+  }
+}

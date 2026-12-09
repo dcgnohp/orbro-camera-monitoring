@@ -1,11 +1,13 @@
 import asyncio
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import logging
 from typing import Any
 
 from sqlalchemy import select
 
 from app.config import Settings, get_settings
+from app.domain import CameraStatus, EventType
 from app.infrastructure.database import SessionLocal
 from app.infrastructure.mediamtx_paths import sync_camera_paths
 from app.infrastructure.redis_store import TELEMETRY_CHANNEL, store
@@ -68,6 +70,7 @@ class StreamManager:
         self._running = False
         tasks = list(self._tasks.values())
         self._tasks.clear()
+        self._camera_locks.clear()
         for task in tasks:
             task.cancel()
         if tasks:
@@ -88,6 +91,7 @@ class StreamManager:
                 camera_id=managed.id,
                 rtsp_url=managed.rtsp_url,
                 no_frame_timeout_sec=managed.no_frame_timeout_sec,
+                sub_rtsp_url=managed.sub_rtsp_url,
             )
             task = asyncio.create_task(
                 HealthMonitor(
@@ -101,8 +105,11 @@ class StreamManager:
             task.add_done_callback(lambda done, camera_id=managed.id: self._task_done(camera_id, done))
 
     async def remove(self, camera_id: int) -> None:
-        async with self._camera_lock(camera_id):
+        lock = self._camera_lock(camera_id)
+        async with lock:
             await self._cancel_locked(camera_id)
+        if not lock.locked() and self._camera_locks.get(camera_id) is lock:
+            self._camera_locks.pop(camera_id, None)
         await store.delete_runtime(camera_id)
 
     async def reconnect(self, camera: Camera | ManagedCamera) -> bool:
@@ -142,12 +149,10 @@ class StreamManager:
             return
 
         severity = (
-            "critical" if event_type in {"NO_FRAME_TIMEOUT", "DISCONNECTED"}
-            else "info" if event_type == "CONNECTED"
+            "critical" if event_type in {EventType.NO_FRAME_TIMEOUT.value, EventType.DISCONNECTED.value}
+            else "info" if event_type == EventType.CONNECTED.value
             else "warning"
         )
-        from datetime import datetime, timezone
-
         created_at = datetime.now(timezone.utc).isoformat()
         event_data: dict[str, Any] = {
             "id": None,
@@ -185,7 +190,7 @@ class StreamManager:
     def _disconnected_runtime(camera: ManagedCamera) -> dict[str, Any]:
         return {
             "camera_id": camera.id,
-            "status": "DISCONNECTED",
+            "status": CameraStatus.DISCONNECTED.value,
             "source_fps": None,
             "received_fps": None,
             "latency_ms": None,

@@ -36,11 +36,18 @@ async def test_metrics_collection_does_not_block_event_loop(monkeypatch):
 
 
 async def test_nvidia_smi_missing_returns_no_gpu(monkeypatch):
+    calls = 0
+
     async def missing(*args, **kwargs):
+        nonlocal calls
+        calls += 1
         raise FileNotFoundError
 
     monkeypatch.setattr(asyncio, "create_subprocess_exec", missing)
-    assert await MetricsCollector()._gpu_metrics() == []
+    collector = MetricsCollector()
+    assert await collector._gpu_metrics() == []
+    assert await collector._gpu_metrics() == []
+    assert calls == 1
 
 
 async def test_nvidia_smi_parses_gpu_metrics(monkeypatch):

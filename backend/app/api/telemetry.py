@@ -47,7 +47,7 @@ async def system_metrics() -> SystemMetrics:
 async def telemetry_socket(websocket: WebSocket) -> None:
     await websocket.accept()
     try:
-        await websocket.send_json(await telemetry_service.snapshot())
+        await websocket.send_json(await telemetry_service.get_latest_snapshot())
         async for message in store.subscribe(TELEMETRY_CHANNEL):
             await websocket.send_json(message)
     except WebSocketDisconnect:

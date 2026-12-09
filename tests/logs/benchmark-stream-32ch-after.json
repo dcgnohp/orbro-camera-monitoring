@@ -1,0 +1,588 @@
+{
+  "label": "32ch",
+  "started_at": "2026-12-09T11:32:49.502639+00:00",
+  "finished_at": "2026-12-09T11:33:39.364893+00:00",
+  "duration_sec": 45,
+  "samples_count": 10,
+  "summary": {
+    "cpu_percent": {
+      "min": 37.0,
+      "avg": 80.86,
+      "max": 97.2,
+      "p95": 94.0
+    },
+    "memory_used_mb": {
+      "min": 2442.26,
+      "avg": 2523.61,
+      "max": 2564.5,
+      "p95": 2564.39
+    },
+    "gpu_percent": null,
+    "gpu_vram_used_mb": null,
+    "received_fps": {
+      "min": 1.0,
+      "avg": 15.26,
+      "max": 70.23,
+      "p95": 37.77
+    },
+    "frame_age_ms": {
+      "min": 31.56,
+      "avg": 1716.51,
+      "max": 16339.93,
+      "p95": 7337.09
+    },
+    "connected_cameras_min": 25,
+    "connected_cameras_max": 36,
+    "container_cpu_avg": {
+      "orbro-camera-monitoring-backend-1": 160.38,
+      "orbro-camera-monitoring-frontend-1": 0.4,
+      "orbro-camera-monitoring-mediamtx-1": 134.4,
+      "orbro-camera-monitoring-mediamtx-src-1": 130.83,
+      "orbro-camera-monitoring-postgres-1": 8.84,
+      "orbro-camera-monitoring-redis-1": 6.12,
+      "orbro-camera-monitoring-simulator-1": 111.45
+    }
+  },
+  "samples": [
+    {
+      "timestamp": "2026-12-09T11:32:53.409605+00:00",
+      "cpu_percent": 37.0,
+      "memory_used_mb": 2442.3,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 30,
+      "total_cameras": 36,
+      "avg_received_fps": 11.87,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 108.67,
+          "mem_usage": "940.4MiB / 3.795GiB",
+          "mem_percent": 24.2
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.09,
+          "mem_usage": "164.6MiB / 3.795GiB",
+          "mem_percent": 4.23
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 165.68,
+          "mem_usage": "570MiB / 3.795GiB",
+          "mem_percent": 14.67
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 181.83,
+          "mem_usage": "124MiB / 3.795GiB",
+          "mem_percent": 3.19
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 8.09,
+          "mem_usage": "7.629MiB / 3.795GiB",
+          "mem_percent": 0.2
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 1.93,
+          "mem_usage": "47.97MiB / 3.795GiB",
+          "mem_percent": 1.23
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 101.33,
+          "mem_usage": "120.2MiB / 3.795GiB",
+          "mem_percent": 3.09
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:32:57.856121+00:00",
+      "cpu_percent": 65.8,
+      "memory_used_mb": 2476.4,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 35,
+      "total_cameras": 36,
+      "avg_received_fps": 13.19,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 123.9,
+          "mem_usage": "941.2MiB / 3.795GiB",
+          "mem_percent": 24.22
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.43,
+          "mem_usage": "164.8MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 124.64,
+          "mem_usage": "472.5MiB / 3.795GiB",
+          "mem_percent": 12.16
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 109.86,
+          "mem_usage": "100MiB / 3.795GiB",
+          "mem_percent": 2.57
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 0.91,
+          "mem_usage": "7.566MiB / 3.795GiB",
+          "mem_percent": 0.19
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 2.36,
+          "mem_usage": "48.21MiB / 3.795GiB",
+          "mem_percent": 1.24
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 122.29,
+          "mem_usage": "209.1MiB / 3.795GiB",
+          "mem_percent": 5.38
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:03.045967+00:00",
+      "cpu_percent": 92.3,
+      "memory_used_mb": 2514.5,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 25,
+      "total_cameras": 36,
+      "avg_received_fps": 15.58,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 119.59,
+          "mem_usage": "941.8MiB / 3.795GiB",
+          "mem_percent": 24.23
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.23,
+          "mem_usage": "164.7MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 202.11,
+          "mem_usage": "543.5MiB / 3.795GiB",
+          "mem_percent": 13.98
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 123.35,
+          "mem_usage": "120.5MiB / 3.795GiB",
+          "mem_percent": 3.1
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 0.67,
+          "mem_usage": "7.18MiB / 3.795GiB",
+          "mem_percent": 0.18
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 8.12,
+          "mem_usage": "48.09MiB / 3.795GiB",
+          "mem_percent": 1.24
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 112.36,
+          "mem_usage": "121.6MiB / 3.795GiB",
+          "mem_percent": 3.13
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:10.242610+00:00",
+      "cpu_percent": 79.8,
+      "memory_used_mb": 2515.7,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 29,
+      "total_cameras": 36,
+      "avg_received_fps": 13.1,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 88.04,
+          "mem_usage": "941.2MiB / 3.795GiB",
+          "mem_percent": 24.22
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.97,
+          "mem_usage": "164.5MiB / 3.795GiB",
+          "mem_percent": 4.23
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 148.35,
+          "mem_usage": "490.6MiB / 3.795GiB",
+          "mem_percent": 12.62
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 98.67,
+          "mem_usage": "104.6MiB / 3.795GiB",
+          "mem_percent": 2.69
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 1.03,
+          "mem_usage": "7.453MiB / 3.795GiB",
+          "mem_percent": 0.19
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 19.56,
+          "mem_usage": "55.8MiB / 3.795GiB",
+          "mem_percent": 1.44
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 131.39,
+          "mem_usage": "118.9MiB / 3.795GiB",
+          "mem_percent": 3.06
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:14.680861+00:00",
+      "cpu_percent": 93.3,
+      "memory_used_mb": 2524.4,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 29,
+      "total_cameras": 36,
+      "avg_received_fps": 17.04,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 100.24,
+          "mem_usage": "942.6MiB / 3.795GiB",
+          "mem_percent": 24.25
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.11,
+          "mem_usage": "164.5MiB / 3.795GiB",
+          "mem_percent": 4.23
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 141.43,
+          "mem_usage": "538MiB / 3.795GiB",
+          "mem_percent": 13.84
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 128.34,
+          "mem_usage": "111.4MiB / 3.795GiB",
+          "mem_percent": 2.87
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 24.36,
+          "mem_usage": "7.191MiB / 3.795GiB",
+          "mem_percent": 0.19
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 23.83,
+          "mem_usage": "47.76MiB / 3.795GiB",
+          "mem_percent": 1.23
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 92.17,
+          "mem_usage": "174.4MiB / 3.795GiB",
+          "mem_percent": 4.49
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:19.015887+00:00",
+      "cpu_percent": 97.2,
+      "memory_used_mb": 2534.7,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 31,
+      "total_cameras": 36,
+      "avg_received_fps": 15.17,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 108.15,
+          "mem_usage": "943MiB / 3.795GiB",
+          "mem_percent": 24.26
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 1.23,
+          "mem_usage": "164.8MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 200.0,
+          "mem_usage": "571MiB / 3.795GiB",
+          "mem_percent": 14.69
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 143.41,
+          "mem_usage": "120.6MiB / 3.795GiB",
+          "mem_percent": 3.1
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 17.81,
+          "mem_usage": "11.64MiB / 3.795GiB",
+          "mem_percent": 0.3
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 22.67,
+          "mem_usage": "52.62MiB / 3.795GiB",
+          "mem_percent": 1.35
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 133.24,
+          "mem_usage": "142MiB / 3.795GiB",
+          "mem_percent": 3.65
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:23.795849+00:00",
+      "cpu_percent": 94.0,
+      "memory_used_mb": 2547.4,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 32,
+      "total_cameras": 36,
+      "avg_received_fps": 17.29,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 97.36,
+          "mem_usage": "941.4MiB / 3.795GiB",
+          "mem_percent": 24.22
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.09,
+          "mem_usage": "164.5MiB / 3.795GiB",
+          "mem_percent": 4.23
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 172.96,
+          "mem_usage": "589.8MiB / 3.795GiB",
+          "mem_percent": 15.17
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 124.31,
+          "mem_usage": "91.23MiB / 3.795GiB",
+          "mem_percent": 2.35
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 5.98,
+          "mem_usage": "7.527MiB / 3.795GiB",
+          "mem_percent": 0.19
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 5.94,
+          "mem_usage": "48.32MiB / 3.795GiB",
+          "mem_percent": 1.24
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 133.65,
+          "mem_usage": "124.1MiB / 3.795GiB",
+          "mem_percent": 3.19
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:27.692977+00:00",
+      "cpu_percent": 84.9,
+      "memory_used_mb": 2564.4,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 36,
+      "total_cameras": 36,
+      "avg_received_fps": 19.65,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 128.15,
+          "mem_usage": "943.6MiB / 3.795GiB",
+          "mem_percent": 24.28
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.12,
+          "mem_usage": "164.8MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 127.56,
+          "mem_usage": "581.2MiB / 3.795GiB",
+          "mem_percent": 14.95
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 191.74,
+          "mem_usage": "105.4MiB / 3.795GiB",
+          "mem_percent": 2.71
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 1.12,
+          "mem_usage": "7.797MiB / 3.795GiB",
+          "mem_percent": 0.2
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 0.02,
+          "mem_usage": "47.86MiB / 3.795GiB",
+          "mem_percent": 1.23
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 181.4,
+          "mem_usage": "120.8MiB / 3.795GiB",
+          "mem_percent": 3.11
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:32.932494+00:00",
+      "cpu_percent": 78.8,
+      "memory_used_mb": 2564.5,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 36,
+      "total_cameras": 36,
+      "avg_received_fps": 14.04,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 138.94,
+          "mem_usage": "943.3MiB / 3.795GiB",
+          "mem_percent": 24.27
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.11,
+          "mem_usage": "164.8MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 145.3,
+          "mem_usage": "577.2MiB / 3.795GiB",
+          "mem_percent": 14.85
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 115.46,
+          "mem_usage": "106.8MiB / 3.795GiB",
+          "mem_percent": 2.75
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 0.6,
+          "mem_usage": "7.828MiB / 3.795GiB",
+          "mem_percent": 0.2
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 0.03,
+          "mem_usage": "48.13MiB / 3.795GiB",
+          "mem_percent": 1.24
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 166.22,
+          "mem_usage": "129.7MiB / 3.795GiB",
+          "mem_percent": 3.34
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-09T11:33:39.153767+00:00",
+      "cpu_percent": 85.5,
+      "memory_used_mb": 2551.8,
+      "gpu_percent": null,
+      "gpu_vram_used_mb": null,
+      "connected_cameras": 32,
+      "total_cameras": 36,
+      "avg_received_fps": 15.68,
+      "containers": [
+        {
+          "container": "orbro-camera-monitoring-simulator-1",
+          "cpu_percent": 101.49,
+          "mem_usage": "941.9MiB / 3.795GiB",
+          "mem_percent": 24.23
+        },
+        {
+          "container": "orbro-camera-monitoring-frontend-1",
+          "cpu_percent": 0.66,
+          "mem_usage": "164.8MiB / 3.795GiB",
+          "mem_percent": 4.24
+        },
+        {
+          "container": "orbro-camera-monitoring-backend-1",
+          "cpu_percent": 175.78,
+          "mem_usage": "569.7MiB / 3.795GiB",
+          "mem_percent": 14.66
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-1",
+          "cpu_percent": 126.98,
+          "mem_usage": "133.7MiB / 3.795GiB",
+          "mem_percent": 3.44
+        },
+        {
+          "container": "orbro-camera-monitoring-redis-1",
+          "cpu_percent": 0.63,
+          "mem_usage": "7.309MiB / 3.795GiB",
+          "mem_percent": 0.19
+        },
+        {
+          "container": "orbro-camera-monitoring-postgres-1",
+          "cpu_percent": 3.98,
+          "mem_usage": "48.69MiB / 3.795GiB",
+          "mem_percent": 1.25
+        },
+        {
+          "container": "orbro-camera-monitoring-mediamtx-src-1",
+          "cpu_percent": 134.25,
+          "mem_usage": "155.3MiB / 3.795GiB",
+          "mem_percent": 4.0
+        }
+      ]
+    }
+  ]
+}

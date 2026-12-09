@@ -15,6 +15,7 @@ class TelemetryService:
         self.settings = get_settings()
         self.collector = MetricsCollector()
         self._task: asyncio.Task | None = None
+        self._latest_snapshot: dict | None = None
 
     async def start(self) -> None:
         if self.settings.telemetry_enabled and self._task is None:
@@ -26,9 +27,15 @@ class TelemetryService:
             await asyncio.gather(self._task, return_exceptions=True)
             self._task = None
 
+    async def get_latest_snapshot(self) -> dict:
+        if self._latest_snapshot is not None:
+            return self._latest_snapshot
+        return await self.snapshot()
+
     async def snapshot(self) -> dict:
         metrics = await self.collector.collect()
-        await store.put_system(metrics.model_dump(mode="json"))
+        metrics_data = metrics.model_dump(mode="json")
+        await store.put_system(metrics_data)
         now = datetime.now(timezone.utc)
         cameras = []
         for runtime in await store.list_runtimes():
@@ -41,12 +48,14 @@ class TelemetryService:
                 except ValueError:
                     pass
             cameras.append(CameraRuntime.model_validate({**runtime, "frame_age_ms": frame_age}).model_dump(mode="json"))
-        return {
+        payload = {
             "type": "telemetry_snapshot",
             "timestamp": now.isoformat(),
-            "system": metrics.model_dump(mode="json"),
+            "system": metrics_data,
             "cameras": cameras,
         }
+        self._latest_snapshot = payload
+        return payload
 
     async def _run(self) -> None:
         while True:

@@ -34,6 +34,32 @@ async def test_health_and_camera_crud(client, monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_camera_rename_does_not_restart_monitor_or_resync(client, monkeypatch):
+    import app.services.stream_manager as stream_manager_module
+
+    settings = Settings(mediamtx_sync_enabled=True)
+    monkeypatch.setattr(camera_service, "get_settings", lambda: settings)
+    add_path = AsyncMock()
+    monkeypatch.setattr(camera_service.mtx, "add_path", add_path)
+    upsert = AsyncMock()
+    monkeypatch.setattr(stream_manager_module.stream_manager, "upsert", upsert)
+
+    created = await client.post(
+        "/api/v1/cameras",
+        json={"name": "Gate A", "rtsp_url": "rtsp://camera.local/live"},
+    )
+    camera_id = created.json()["id"]
+    assert add_path.await_count == 1
+    assert upsert.await_count == 1
+
+    # Metadata-only update should not touch MediaMTX or restart HealthMonitor.
+    renamed = await client.patch(f"/api/v1/cameras/{camera_id}", json={"name": "Gate B", "target_fps": 15})
+    assert renamed.status_code == 200
+    assert add_path.await_count == 1
+    assert upsert.await_count == 1
+
+
+@pytest.mark.asyncio
 async def test_camera_crud_syncs_main_and_sub_paths(client, monkeypatch):
     settings = Settings(
         mediamtx_sync_enabled=True,

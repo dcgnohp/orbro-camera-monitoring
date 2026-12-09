@@ -1,0 +1,84 @@
+{
+  "captured_at": "2026-12-09T07:28:16.923519+00:00",
+  "suite": "day6-fault-injection",
+  "results": {
+    "FI-01_single_camera_fault": {
+      "camera_id": 217,
+      "detection_sec": 1.56,
+      "status_during_outage": "RECONNECTING",
+      "recovered_status": "CONNECTED",
+      "recovery_sec": 12.4
+    },
+    "FI-02_batch_disconnect_backoff": {
+      "batch_count": 4,
+      "all_reconnecting_sec": 22.03,
+      "outage_events_recorded": 8,
+      "cameras_during_outage": {
+        "217": {
+          "status": "RECONNECTING",
+          "reconnect_count": 1,
+          "consecutive_retries": 1
+        },
+        "218": {
+          "status": "RECONNECTING",
+          "reconnect_count": 1,
+          "consecutive_retries": 1
+        },
+        "219": {
+          "status": "RECONNECTING",
+          "reconnect_count": 1,
+          "consecutive_retries": 1
+        },
+        "220": {
+          "status": "RECONNECTING",
+          "reconnect_count": 1,
+          "consecutive_retries": 1
+        }
+      },
+      "cameras_after_recovery": {
+        "217": {
+          "status": "CONNECTED",
+          "reconnect_count": 4,
+          "consecutive_retries": 0,
+          "received_fps": 28.0
+        },
+        "218": {
+          "status": "CONNECTED",
+          "reconnect_count": 4,
+          "consecutive_retries": 0,
+          "received_fps": 1.0
+        },
+        "219": {
+          "status": "CONNECTED",
+          "reconnect_count": 4,
+          "consecutive_retries": 0,
+          "received_fps": 1.0
+        },
+        "220": {
+          "status": "CONNECTED",
+          "reconnect_count": 4,
+          "consecutive_retries": 0,
+          "received_fps": 41.760759540875405
+        }
+      }
+    },
+    "FI-03_soak_and_reconnect_leak_check": {
+      "reconnect_loops": 10,
+      "soak_sec": 30,
+      "fd_before": 23,
+      "fd_after": 24,
+      "fd_delta": 1,
+      "backend_mem_before_mb": 289.5,
+      "backend_mem_after_mb": 316.0,
+      "backend_mem_delta_mb": 26.5
+    },
+    "FI-04_redis_outage_fallback": {
+      "system_metrics_http_status": 200,
+      "camera_status_http_status": 200,
+      "ws_message_type": "telemetry_snapshot",
+      "ws_cameras_count": 8,
+      "redis_restarted": true
+    }
+  },
+  "status": "passed"
+}

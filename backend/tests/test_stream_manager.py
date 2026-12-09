@@ -51,7 +51,9 @@ async def test_stream_manager_replaces_worker_and_cleans_up(monkeypatch):
     assert manager.task_count == 1
     assert active == {2}
     await manager.remove(1)
+    assert 1 not in manager._camera_locks
     assert manager.task_count == 1
     assert active == {2}
     await manager.stop()
     assert not active
+    assert not manager._camera_locks

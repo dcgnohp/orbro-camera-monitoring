@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     reconnect_max_backoff_sec: float = 30.0
     reconnect_max_consecutive: int = 10
     no_frame_timeout_sec: float = 5.0
+    health_monitor_prefer_sub: bool = False
+    health_monitor_max_concurrent_opens: int = 4
+    mediamtx_paths_cache_ttl_sec: float = 1.0
 
     @property
     def cors_origin_list(self) -> list[str]:

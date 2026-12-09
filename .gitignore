@@ -10,5 +10,6 @@ backend/test_orbro.db
 node_modules/
 dist/
 media/*.mp4
+Video_BE/b1_substreams/
 *.log
 .DS_Store

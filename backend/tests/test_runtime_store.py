@@ -27,6 +27,9 @@ async def test_runtime_store_switches_to_memory_after_redis_command_error():
     class BrokenRedis:
         closed = False
 
+        async def hset(self, *_args, **_kwargs):
+            raise ConnectionError("redis stopped")
+
         async def set(self, *_args, **_kwargs):
             raise ConnectionError("redis stopped")
 
@@ -41,3 +44,41 @@ async def test_runtime_store_switches_to_memory_after_redis_command_error():
     assert broken.closed
     assert runtime.backend_name == "memory"
     assert await runtime.get_runtime(3) == {"camera_id": 3, "status": "CONNECTED"}
+    assert (await runtime.get_runtimes_map())[3]["status"] == "CONNECTED"
+    await runtime.close()
+
+
+async def test_runtime_store_recovers_from_memory_fallback(monkeypatch):
+    class HealthyRedis:
+        def __init__(self):
+            self.data = {}
+            self.closed = False
+
+        async def ping(self):
+            return True
+
+        async def hset(self, _key, field=None, value=None, mapping=None):
+            if mapping:
+                self.data.update(mapping)
+            elif field is not None:
+                self.data[field] = value
+
+        async def hget(self, _key, field):
+            return self.data.get(field)
+
+        async def aclose(self):
+            self.closed = True
+
+    healthy = HealthyRedis()
+    from app.infrastructure import redis_store as module
+
+    monkeypatch.setattr(module.Redis, "from_url", classmethod(lambda cls, *_a, **_kw: healthy))
+    runtime = RuntimeStore(reconnect_interval_sec=0.02)
+    runtime._redis_url = "redis://localhost:6379/0"
+    runtime.backend_name = "memory"
+    await runtime.put_runtime(9, {"camera_id": 9, "status": "CONNECTED"})
+    runtime._ensure_reconnect_loop()
+    await asyncio.sleep(0.08)
+    assert runtime.backend_name == "redis"
+    assert await runtime.get_runtime(9) == {"camera_id": 9, "status": "CONNECTED"}
+    await runtime.close()

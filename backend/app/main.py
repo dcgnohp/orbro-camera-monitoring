@@ -7,6 +7,7 @@ from app.api.cameras import router as cameras_router
 from app.api.telemetry import router as telemetry_router
 from app.config import get_settings
 from app.infrastructure.database import engine
+from app.infrastructure.mediamtx_client import mtx
 from app.infrastructure.redis_store import store
 from app.services.stream_manager import stream_manager
 from app.services.telemetry_service import telemetry_service
@@ -24,6 +25,7 @@ async def lifespan(_: FastAPI):
     finally:
         await telemetry_service.stop()
         await stream_manager.stop()
+        await mtx.aclose()
         await store.close()
         await engine.dispose()
 
